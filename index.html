@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Findzo 速探 — macOS 原生本地文件搜索引擎</title>
-  <meta name="description" content="约 4 MB 的 macOS Apple Silicon 原生极速搜文件工具。双击 Shift 即刻唤起，80 万条文件索引实测常用查询约 0.1 秒，中文拼音直搜，免解压穿透 PDF/Office/ZIP 搜正文，选中直接喂给 AI。早鸟买断仅 ¥29。" />
+  <meta name="description" content="约 4 MB 的 macOS Apple Silicon 原生极速搜文件工具。双击 Shift 即刻唤起，40 万条文件索引本机实测常用查询 4–18 毫秒，中文拼音直搜，免解压穿透 PDF/Office/ZIP 搜正文，选中直接喂给 AI。早鸟买断仅 ¥29。" />
   <style>
     :root {
       --bg: #f6f7fb;
@@ -533,7 +533,7 @@
         <div class="bento-card span-5">
           <div class="bento-tag">03 · 为 AI 工作流而生</div>
           <h3>搜到文件，直接拖给大模型干活</h3>
-          <p>支持原生拖拽单/多文件直传微信、Cursor、Gemini、Claude 与各类桌面 AI 助手；还能一键导出全盘软件清单或大文件台账，直接让 AI 帮你做空间体检。</p>
+          <p>选中结果按 ⇧⌘A，一键把「名称 + 路径 + 命中摘要」复制成 Markdown 喂给任意 AI；也支持原生拖拽单/多文件直传微信、Cursor、Gemini、Claude，以及一键导出全盘软件清单或大文件台账。</p>
         </div>
         <div class="bento-card span-7">
           <div class="bento-tag">04 · 纯原生 Swift · 隐私底线</div>
@@ -579,7 +579,7 @@
               <td class="hi ok">✓ 全穿透 + 同屏命中摘要</td>
             </tr>
             <tr>
-              <td>AI 时代联动（拖拽直传 + 一键导出 AI 台账）</td>
+              <td>AI 时代联动（⇧⌘A 复制路径+摘要 / 拖拽直传 / 一键导出 AI 台账）</td>
               <td class="muted">不支持</td>
               <td class="muted">不支持</td>
               <td class="hi ok">✓ 原生支持</td>
@@ -614,7 +614,7 @@
         <ul class="price-list">
           <li>Findzo V3.0 原生 Apple Silicon 满血版安装包</li>
           <li>中文拼音 + 成套搜索语法 + PDF/Office/ZIP 正文穿透</li>
-          <li>原生拖拽直传 AI / 微信 / Cursor + 一键 AI 资产台账</li>
+          <li>⇧⌘A 复制路径+命中摘要给 AI / 原生拖拽直传 / 一键 AI 资产台账</li>
           <li>索引与搜索全程本地完成，不上传任何文件数据（仅激活授权时联网校验）</li>
           <li>7 天无理由全额退款保障，试错零风险</li>
         </ul>
@@ -693,11 +693,11 @@
     const DEMO_DATA = {
       "xm": [
         { icon: "📊", name: "项目评估表_2026Q4_终版.xlsx", path: "~/Desktop/客户项目/项目评估表_2026Q4_终版.xlsx", meta: "1.8 MB · 今天", badge: "拼音命中 · xm → 项目", snippet: "支持免切输入法拼音直搜。输入 <span class='hl'>xm</span> 即刻命中「<span class='hl'>项目</span>评估表_2026Q4_终版.xlsx」，无需切换中英文键盘。" },
-        { icon: "📄", name: "新媒体投放复盘_方案v3.pdf", path: "~/Documents/市场部/新媒体投放复盘_方案v3.pdf", meta: "6.4 MB · 昨天", badge: "拼音命中 · xm → 新媒", snippet: "共 18 页，已建立本地全文索引。按下 <code>Space</code> 即可系统级 Quick Look 秒预览。" },
+        { icon: "📄", name: "新媒体投放复盘_方案v3.pdf", path: "~/Documents/市场部/新媒体投放复盘_方案v3.pdf", meta: "6.4 MB · 昨天", badge: "拼音命中 · xm → 新媒", snippet: "已建立本地全文索引。按下 <code>Space</code> 即可系统级 Quick Look 秒预览。" },
         { icon: "📦", name: "项目交付源码归档_202612.zip", path: "~/Downloads/项目交付源码归档_202612.zip", meta: "24.2 MB · 本周", badge: "压缩包索引", snippet: "免解压可穿透检索压缩包内 42 个文档与代码文件。" }
       ],
       "content:报价": [
-        { icon: "📕", name: "2026企业级AI升级_年度合同与报价单.pdf", path: "~/Documents/合同归档/2026企业级AI升级_年度合同与报价单.pdf", meta: "第 4 页命中", badge: "PDF 正文穿透 · 第 4 页", snippet: "……第三条 服务费用与<span class='hl'>报价</span>明细：标准实施周期 14 天，年度<span class='hl'>报价</span>含 7×24 小时专属响应与三次迭代升级……" },
+        { icon: "📕", name: "2026企业级AI升级_年度合同与报价单.pdf", path: "~/Documents/合同归档/2026企业级AI升级_年度合同与报价单.pdf", meta: "正文命中", badge: "PDF 正文穿透", snippet: "……第三条 服务费用与<span class='hl'>报价</span>明细：标准实施周期 14 天，年度<span class='hl'>报价</span>含 7×24 小时专属响应与三次迭代升级……" },
         { icon: "🗜️", name: "华东客户标书合集_最终版.zip", path: "~/Desktop/标书/华东客户标书合集_最终版.zip", meta: "压缩包内命中", badge: "ZIP 免解压穿透", snippet: "压缩包内 <code>附件2_分项报价明细.docx</code> 命中关键词「<span class='hl'>报价</span>」，无需解压直接定位。" },
         { icon: "📘", name: "大客户商务谈判纪要.docx", path: "~/Documents/会议纪要/大客户商务谈判纪要.docx", meta: "286 KB · 今天", badge: "Word 正文命中", snippet: "……客户对竞品<span class='hl'>报价</span>存在隐性实施费顾虑，建议下周二发出一页纸三年 TCO 对比表……" }
       ],
