@@ -718,6 +718,12 @@
     const inspTitle = document.getElementById("inspTitle");
     const inspSnippet = document.getElementById("inspSnippet");
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
     function render(query) {
       const q = (query || "").trim();
       let rows = DEMO_DATA[q];
@@ -730,13 +736,13 @@
       listEl.innerHTML = rows.map((r, i) => `
         <div class="result-item ${i === 0 ? 'selected' : ''}" data-idx="${i}">
           <div class="res-left">
-            <div class="res-icon">${r.icon}</div>
+            <div class="res-icon">${escapeHtml(r.icon)}</div>
             <div style="min-width:0">
-              <div class="res-name">${r.name}</div>
-              <div class="res-path">${r.path}</div>
+              <div class="res-name">${escapeHtml(r.name)}</div>
+              <div class="res-path">${escapeHtml(r.path)}</div>
             </div>
           </div>
-          <div class="res-meta">${r.meta}</div>
+          <div class="res-meta">${escapeHtml(r.meta)}</div>
         </div>
       `).join("");
 
@@ -745,6 +751,7 @@
         const item = rows[idx] || rows[0];
         inspBadge.textContent = item.badge;
         inspTitle.textContent = item.name;
+        // snippet 仅来自本页硬编码 DEMO_DATA（内含高亮 span）；若未来接动态数据必须先净化
         inspSnippet.innerHTML = item.snippet;
       };
       listEl.querySelectorAll(".result-item").forEach(el => {
