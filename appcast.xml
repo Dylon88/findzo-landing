@@ -10,8 +10,8 @@
       <description>首个正式版：中文拼音直搜、正文与压缩包穿透搜索、持久化全文索引、使用频次排序与结果分组、⇧⌘E 导出 CSV、菜单栏常驻。</description>
       <pubDate>Thu, 17 Dec 2026 12:00:00 +0800</pubDate>
       <enclosure url="https://dylon88.github.io/findzo-landing/Findzo_v3.0.0_AppleSilicon.dmg"
-                 length="2328087"
-                 sha256="81e08072e44b40cb0909a102717939b86856ef7400711b6ceef3f47f9c5a8cfb" type="application/octet-stream"
+                 length="2328861"
+                 sha256="39e5f52d70490d36cc633567f226557393d5467cf7d3a1792b99000baca7c894" type="application/octet-stream"
                  sparkle:version="3.0.0" sparkle:shortVersionString="3.0.0"/>
     </item>
   </channel>
